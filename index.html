@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RRH Portfolio</title>
+    <link rel="icon" href="PFP.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="assets/css/styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="brand">
+        <img src="PFP.png" alt="RRH Profile" class="avatar" />
+        <div class="titles">
+          <h1>RRH</h1>
+          <p class="subtitle">Roblox Builder • Semi‑Realistic Maps • Commissions Open</p>
+        </div>
+      </div>
+      <nav class="top-links" aria-label="Top Navigation">
+        <a href="#Gallery" data-jump="Gallery">Gallery</a>
+        <a href="#vouches" data-jump="vouches">Vouches</a>
+        <a href="#contact" data-jump="contact">Contact</a>
+      </nav>
+    </header>
+
+    <div class="site-wrap">
+      <div class="layout">
+        <aside class="sidebar">
+          <div class="card">
+            <img src="PFP.png" alt="RRH Profile" class="avatar" style="width:72px;height:72px;border-radius:14px;margin-bottom:12px" />
+            <div class="titles">
+              <h1 style="margin:0 0 6px 0">RRH</h1>
+              <p class="subtitle">Semi‑Realistic Roblox Builder</p>
+            </div>
+            <nav class="tabs" role="tablist" aria-label="Primary">
+              <button class="tab is-active" data-target="#home" role="tab" aria-selected="true">Home</button>
+              <button class="tab" data-target="#Gallery" role="tab" aria-selected="false">Gallery</button>
+              <button class="tab" data-target="#vouches" role="tab" aria-selected="false">Vouches</button>
+              <button class="tab" data-target="#contact" role="tab" aria-selected="false">Contact</button>
+            </nav>
+          </div>
+        </aside>
+
+        <main class="site-main">
+      <section id="home" class="panel is-active" role="tabpanel" aria-labelledby="home-tab">
+        <div class="intro card">
+          <h2>Welcome!</h2>
+          <p>
+            I'm <strong>RRH</strong>, your not-so-exciting Roblox developer. I enjoy building in Roblox Studio,
+            especially maps, and I'm really skilled at creating <strong>semi-realistic builds</strong>.
+            I also take <strong>commissions</strong>!
+          </p>
+        </div>
+
+        <div class="about-grid">
+          <article class="card">
+            <h3>About me</h3>
+            <ul class="bullets">
+              <li><strong>Experience</strong></li>
+              <li>5 Years of Building</li>
+              <li>1 year of UI</li>
+              <li>1 year of Modelling</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <h3>What Can I Offer?</h3>
+            <ul class="bullets">
+              <li>Low prices</li>
+              <li>Fast delivery</li>
+              <li>Organized work (folders, named models)</li>
+              <li>Builds optimized for FPS</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="cta card">
+          <h3>Commissions</h3>
+          <p>
+            Looking for a reliable builder for your next Roblox experience? Reach out and let's create something great.
+          </p>
+          <div class="cta-actions">
+            <a class="btn primary" href="#Gallery" data-jump="Gallery">View Gallery</a>
+            <a class="btn" href="#vouches" data-jump="vouches">See Vouches</a>
+          </div>
+        </div>
+      </section>
+
+      <section id="Gallery" class="panel" role="tabpanel">
+        <div class="panel-header">
+          <h2>Gallery</h2>
+          <p class="muted">A selection of past work.</p>
+        </div>
+        <div id="galleryGrid" class="masonry-grid" aria-live="polite"></div>
+      </section>
+
+      <section id="vouches" class="panel" role="tabpanel">
+        <div class="panel-header">
+          <h2>Vouches</h2>
+          <p class="muted">What clients say about my work.</p>
+        </div>
+
+        <div id="vouchGrid" class="masonry-grid single"></div>
+      </section>
+      
+      <section id="contact" class="panel" role="tabpanel">
+        <div class="panel-header">
+          <h2>Contact</h2>
+          <p class="muted">Reach out for commissions or inquiries.</p>
+        </div>
+
+        <div class="about-grid">
+          <article class="card">
+            <h3>Discord</h3>
+            <p><strong>Username</strong>: rrh_dev</p>
+            <p>
+              <a class="btn primary" href="https://discord.com/users/956206617026756659" target="_blank" rel="noopener">Open Discord Profile</a>
+            </p>
+          </article>
+
+          <article class="card">
+            <h3>Roblox</h3>
+            <p><strong>Username</strong>: RRH_dev</p>
+            <p>
+              <a class="btn primary" href="https://www.roblox.com/users/2927044429/profile" target="_blank" rel="noopener">View Roblox Profile</a>
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section id="admin" class="panel" role="tabpanel">
+        <div class="panel-header">
+          <h2>Admin Panel</h2>
+          <p class="muted">Add images to Gallery and Vouches. Stored locally in your browser.</p>
+        </div>
+
+        <div id="adminLogin" class="card" style="margin-bottom:16px;">
+          <h3>Enter Admin Password</h3>
+          <form id="adminAuthForm" class="admin-form" autocomplete="off">
+            <input type="password" id="adminPassword" placeholder="Password" autocomplete="new-password" />
+            <button class="btn primary" type="submit">Unlock</button>
+          </form>
+          <small class="muted">Access required to upload or delete content.</small>
+        </div>
+
+        <div id="adminContent" class="about-grid hidden">
+          <article class="card">
+            <h3>Add to Gallery</h3>
+            <form id="formGallery" class="admin-form">
+              <input type="file" id="galleryFile" accept="image/*" multiple />
+              <input type="text" id="galleryTitle" placeholder="Title (optional)" />
+              <input type="text" id="galleryDesc" placeholder="Description (optional)" />
+              <button class="btn primary" type="submit">Upload</button>
+            </form>
+          </article>
+
+          <article class="card">
+            <h3>Add to Vouches</h3>
+            <form id="formVouch" class="admin-form">
+              <input type="file" id="vouchFile" accept="image/*" multiple />
+              <input type="text" id="vouchTitle" placeholder="Title (optional)" />
+              <input type="text" id="vouchDesc" placeholder="Description (optional)" />
+              <button class="btn primary" type="submit">Upload</button>
+            </form>
+          </article>
+
+          <article class="card">
+            <h3>Manage Gallery</h3>
+            <div id="adminGalleryManageList" class="admin-list"></div>
+          </article>
+
+          <article class="card">
+            <h3>Manage Vouches</h3>
+            <div id="adminVouchManageList" class="admin-list"></div>
+          </article>
+        </div>
+      </section>
+        </main>
+      </div>
+    </div>
+
+    <footer class="site-footer">
+      <small>© <span id="year"></span> RRH • Portfolio • Powered by <a href="https://discord.com/users/1386174401149665411" target="_blank" rel="noopener">ziaddev</a></small>
+    </footer>
+
+    <!-- Firebase SDKs (compat for simplicity) -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-storage-compat.js"></script>
+    <script src="assets/js/firebase.js"></script>
+    <script src="assets/js/app.js"></script>
+    <div id="loading" class="loading-overlay hidden" style="display:none;">
+      <div class="spinner"></div>
+      <div class="loading-text">Loading…</div>
+    </div>
+    <!-- Edit Modal -->
+    <div id="editModal" class="modal-overlay hidden" style="display:none;">
+      <div class="modal-card">
+        <div class="modal-header">
+          <h3>Edit Item</h3>
+          <button id="editClose" class="modal-close" aria-label="Close">×</button>
+        </div>
+        <div class="modal-body">
+          <div class="edit-grid">
+            <div class="thumb">
+              <img id="editThumb" alt="Preview" />
+            </div>
+            <form id="editForm" class="admin-form">
+              <input type="text" id="editTitle" placeholder="Title" />
+              <input type="text" id="editDesc" placeholder="Description" />
+              <div class="modal-actions">
+                <button type="button" class="btn" id="editCancel">Cancel</button>
+                <button type="submit" class="btn primary" id="editSave">Save</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+  </html>
+
+

@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin • RRH Portfolio</title>
+    <link rel="icon" href="PFP.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="assets/css/styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="brand">
+        <img src="PFP.png" alt="RRH Profile" class="avatar" />
+        <div class="titles">
+          <h1>RRH</h1>
+          <p class="subtitle">Admin Panel</p>
+        </div>
+      </div>
+      <nav class="top-links" aria-label="Top Navigation">
+        <a href="/">Home</a>
+      </nav>
+    </header>
+
+    <div class="site-wrap">
+      <div class="layout single">
+        <main class="site-main">
+          <section class="panel is-active">
+            <div class="panel-header">
+              <h2>Admin Panel</h2>
+              <p class="muted">Upload and manage content</p>
+            </div>
+
+            <div id="adminLogin" class="card" style="margin-bottom:16px;">
+              <h3>Enter Admin Password</h3>
+              <form id="adminAuthForm" class="admin-form" autocomplete="off">
+                <input type="password" id="adminPassword" placeholder="Password" autocomplete="new-password" />
+                <button class="btn primary" type="submit">Unlock</button>
+              </form>
+              <small class="muted">Access required to upload or delete content.</small>
+            </div>
+
+            <div id="adminContent" class="about-grid hidden">
+              <article class="card">
+                <h3>Add to Gallery</h3>
+                <form id="formGallery" class="admin-form">
+                  <input type="file" id="galleryFile" accept="image/*" multiple />
+                  <input type="text" id="galleryTitle" placeholder="Title (optional)" />
+                  <input type="text" id="galleryDesc" placeholder="Description (optional)" />
+                  <button class="btn primary" type="submit">Upload</button>
+                </form>
+              </article>
+
+              <article class="card">
+                <h3>Add to Vouches</h3>
+                <form id="formVouch" class="admin-form">
+                  <input type="file" id="vouchFile" accept="image/*" multiple />
+                  <input type="text" id="vouchTitle" placeholder="Title (optional)" />
+                  <input type="text" id="vouchDesc" placeholder="Description (optional)" />
+                  <button class="btn primary" type="submit">Upload</button>
+                </form>
+              </article>
+
+              <article class="card">
+                <h3>Manage Gallery</h3>
+                <div id="adminGalleryManageList" class="admin-list"></div>
+              </article>
+
+              <article class="card">
+                <h3>Manage Vouches</h3>
+                <div id="adminVouchManageList" class="admin-list"></div>
+              </article>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <footer class="site-footer">
+      <small>© <span id="year"></span> RRH • Portfolio • Powered by <a href="https://discord.com/users/1386174401149665411" target="_blank" rel="noopener">ziaddev</a></small>
+    </footer>
+
+    <!-- Firebase SDKs (compat for simplicity) -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-storage-compat.js"></script>
+    <script src="assets/js/firebase.js"></script>
+    <script src="assets/js/app.js"></script>
+
+    <div id="loading" class="loading-overlay hidden" style="display:none;">
+      <div class="spinner"></div>
+      <div class="loading-text">Loading…</div>
+    </div>
+    <div id="editModal" class="modal-overlay hidden" style="display:none;">
+      <div class="modal-card">
+        <div class="modal-header">
+          <h3>Edit Item</h3>
+          <button id="editClose" class="modal-close" aria-label="Close">×</button>
+        </div>
+        <div class="modal-body">
+          <div class="edit-grid">
+            <div class="thumb">
+              <img id="editThumb" alt="Preview" />
+            </div>
+            <form id="editForm" class="admin-form">
+              <input type="text" id="editTitle" placeholder="Title" />
+              <input type="text" id="editDesc" placeholder="Description" />
+              <div class="modal-actions">
+                <button type="button" class="btn" id="editCancel">Cancel</button>
+                <button type="submit" class="btn primary" id="editSave">Save</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+  </html>
+
+
